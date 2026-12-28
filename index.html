@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saath Saath</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b1d3f;color:#fff4e8;font:16px system-ui,sans-serif}
+section{max-width:420px;margin:auto;padding:20px;display:grid;gap:10px}[hidden]{display:none!important}
+h1{font:700 40px Georgia,serif;color:#ffb3a7;margin:0}
+button,input,select{font:inherit;padding:10px 12px;border-radius:10px;border:0}button{background:#ff7d8f;color:#2b1d3f;font-weight:700}
+#game{position:fixed;inset:0}canvas#c{width:100%;height:100%;touch-action:none}
+.bar{position:fixed;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bar button{padding:8px 10px}#top{top:6px}#bottom{bottom:calc(6px + env(safe-area-inset-bottom));padding-left:130px}
+#joy{position:fixed;left:14px;bottom:20px;width:110px;height:110px;border-radius:50%;background:#fff3;touch-action:none}
+#toast{position:fixed;top:40%;width:100%;text-align:center;font-size:22px;text-shadow:0 2px 6px #000;pointer-events:none}
+</style>
+<section id="setup"><h1>Saath Saath</h1>
+<input id="name" placeholder="Your name" maxlength="16">
+<label>Your face photo <input id="photo" type="file" accept="image/*"></label>
+<label>Zoom <input id="zoom" type="range" min="1" max="3" step=".05" value="1.4"></label>
+<label>Move up or down <input id="oy" type="range" min="-.4" max=".4" step=".02" value="0"></label>
+<label>Skin <input id="skin" type="color" value="#c99272"></label><label>Hair <input id="hair" type="color" value="#24150f"></label><label>Outfit <input id="outfit" type="color" value="#d9506a"></label>
+<select id="style"><option value="0">Short hair</option><option value="1">Long hair</option><option value="2">Bun</option></select>
+<canvas id="prev" width="200" height="220"></canvas>
+<button id="create">Create room</button><input id="code" placeholder="Room code" inputmode="numeric"><button id="join">Join room</button></section>
+<section id="lobby" hidden><h1 id="rc"></h1><button id="share">Copy invite link</button><canvas id="pair" width="360" height="220"></canvas>
+<select id="map"><option value="darjeeling">Darjeeling and Kurseong hills</option><option value="paris">Paris, Eiffel Tower park</option><option value="goa">Goa sunset beach</option><option value="penthouse">Rooftop penthouse</option></select>
+<button id="ready">I'm ready</button><button id="start">Enter room together</button><p id="note"></p></section>
+<div id="game" hidden><canvas id="c"></canvas>
+<div class="bar" id="top"><button data-m="free">Pyaar</button><button data-m="hide">Luka chhipi</button><button data-m="tag">Pakdam pakdai</button><button data-m="fight">Pillow fight</button></div>
+<div class="bar" id="bottom"></div><div id="joy"></div></div><div id="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="game.js"></script></html>
